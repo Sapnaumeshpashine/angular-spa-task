@@ -1,0 +1,59 @@
+<section class="tasks-page" *ngIf="vm$ | async as vm">
+  <header class="tasks-header">
+    <div>
+      <h2 class="title">
+        Tasks <span class="muted">(Project #{{ vm.projectId }})</span>
+      </h2>
+      <p class="subtitle">Total tasks in project: <strong>{{ vm.total }}</strong></p>
+    </div>
+
+    <button class="btn-primary" (click)="openCreateTask(vm.projectId)">+ Add Task</button>
+  </header>
+
+  <div class="controls">
+    <!-- Search -->
+    <div class="control">
+      <label class="label">Search</label>
+
+      <div class="search-wrap">
+        <input class="input" [formControl]="searchCtrl" placeholder="Search by title" />
+        <button
+          type="button"
+          class="clear-btn"
+          *ngIf="(searchCtrl.value ?? '').trim().length > 0"
+          (click)="clearSearch()"
+          aria-label="Clear search">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="control">
+      <label class="label">Filter</label>
+      <select class="select" [formControl]="filterCtrl">
+        <option value="all">All</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+  </div>
+
+  <ng-container *ngIf="vm.tasks.length; else empty">
+    <div class="task-grid">
+      <article class="task-card" *ngFor="let t of vm.tasks; trackBy: trackById">
+        <div class="task-title">{{ t.title }}</div>
+
+        <div class="task-footer">
+          <span class="status" [class.status--done]="t.completed" [class.status--pending]="!t.completed">
+            {{ t.completed ? 'Completed' : 'Pending' }}
+          </span>
+        </div>
+      </article>
+    </div>
+  </ng-container>
+
+  <ng-template #empty>
+    <div class="empty">{{ vm.emptyReason }}</div>
+  </ng-template>
+</section>

@@ -1,0 +1,26 @@
+<section class="page" *ngIf="projects$ | async as projects">
+  <header class="page__header">
+    <h2 class="page__title">Projects</h2>
+    <p class="page__subtitle">Users mapped as projects (JSONPlaceholder)</p>
+  </header>
+
+  <div class="grid">
+    <article class="card" *ngFor="let p of projects; trackBy: trackById">
+      <div class="card__top">
+        <h3 class="card__title">{{ p.name }}</h3>
+        <span class="badge">Tasks: {{ p.taskCount }}</span>
+      </div>
+
+      <div class="meta">
+        <div class="meta__row">
+          <span class="meta__label">Email</span>
+          <a class="meta__value" [href]="'mailto:' + p.email">{{ p.email }}</a>
+        </div>
+      </div>
+
+      <div class="card__actions">
+        <button class="btn" (click)="viewTasks(p.id)">View tasks</button>
+      </div>
+    </article>
+  </div>
+</section>
